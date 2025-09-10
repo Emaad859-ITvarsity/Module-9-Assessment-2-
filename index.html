@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>World Time App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="worldtime-container">
+    <h1>🌍 World Time</h1>
+    <div class="clocks">
+      <div class="clock" id="newyork">
+        <h2>New York</h2>
+        <div class="time" id="time-ny"></div>
+      </div>
+      <div class="clock" id="tokyo">
+        <h2>Tokyo</h2>
+        <div class="time" id="time-tokyo"></div>
+      </div>
+      <div class="clock" id="paris">
+        <h2>Paris</h2>
+        <div class="time" id="time-paris"></div>
+      </div>
+      <div class="clock" id="sydney">
+        <h2>Sydney</h2>
+        <div class="time" id="time-sydney"></div>
+      </div>
+      <div class="clock" id="cape">
+        <h2>Cape Town</h2>
+        <div class="time" id="time-cape"></div>
+      </div>
+      <div class="clock" id="dubai">
+        <h2>Dubai</h2>
+        <div class="time" id="time-dubai"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function updateTimes() {
+      // City time zones
+      const zones = {
+        'time-ny': 'America/New_York',
+        'time-tokyo': 'Asia/Tokyo',
+        'time-paris': 'Europe/Paris',
+        'time-sydney': 'Australia/Sydney',
+        'time-cape': 'Africa/Johannesburg',
+        'time-dubai': 'Asia/Dubai'
+      };
+      for (const [id, zone] of Object.entries(zones)) {
+        const now = new Date();
+        const options = {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+          timeZone: zone
+        };
+        document.getElementById(id).textContent = now.toLocaleTimeString('en-US', options);
+      }
+    }
+    setInterval(updateTimes, 1000);
+    updateTimes();
+  </script>
+</body>
+</html>
